@@ -1,7 +1,7 @@
-# UC-XXX: [Titel des Use Cases]
+# UC-003: Automatisierte Bewerbungsanalyse & Matching
 
-**Erstellt:** YYYY-MM-DD  
-**Autor:** [Name]  
+**Erstellt:** 2025-12-11  
+**Autor:** Basti  
 **Status:** Draft  
 **Priorität:** High
 
@@ -11,23 +11,24 @@
 
 ### Problem / Herausforderung
 
-<!-- 
-Beschreibe das Problem so, wie es dir der Fachbereich erzählt hat.
-Es muss nicht perfekt sein - schreibe auf was du weißt!
--->
-
+Der HR-Bereich erhält täglich viele Bewerbungen per E-Mail. Die Bearbeitung erfolgt vollständig manuell: Dokumente werden heruntergeladen, sortiert und abgelegt; Inhalte der Bewerbungen müssen gelesen und bewertet werden; offene Stellen werden einzeln durchgesehen. Die Prozessdauer ist lang, fehleranfällig und wenig standardisiert. Rückmeldungen an Bewerber:innen kommen oft verspätet.
 
 ### Ziele
 
-<!-- Was soll erreicht werden? Auch ungefähre Angaben sind ok. -->
-
-- 
-- 
+- Automatisierte Verarbeitung eingehender Bewerbungen  
+- Extraktion und strukturierte Ablage der Dokumente  
+- Inhaltliche Analyse von CV und Motivationsschreiben  
+- Analyse aller offenen Stellen und automatisches Matching  
+- Berechnung eines objektiven Match Scores  
+- Automatisiertes Buchen eines Interviews bei gutem Match  
+- Versand einer höflichen Absage bei schlechtem Match
 
 ### Erfolgskriterien
 
-<!-- Falls bekannt. Sonst "Noch zu definieren" -->
-
+- Durchlaufzeit pro Bewerbung < 24 Stunden  
+- >80 % End-to-End automatisierte Bearbeitung  
+- Objektive und nachvollziehbare Matching-Logik  
+- Deutliche Zeitersparnis im HR-Team  
 
 ---
 
@@ -35,38 +36,38 @@ Es muss nicht perfekt sein - schreibe auf was du weißt!
 
 ### Ausgangssituation (AS-IS)
 
-<!-- 
-Wie läuft der Prozess heute ab?
-- Wer macht was?
-- Welche Schritte gibt es?
-- Was sind die Probleme dabei?
--->
-
+- Bewerbungen kommen per E-Mail in einer zentralen HR-Mailbox an.  
+- HR öffnet jede E-Mail und lädt die Dokumente einzeln herunter.  
+- Ablage erfolgt manuell in Google Drive.  
+- CVs und Motivationsschreiben werden manuell geprüft und bewertet.  
+- Offene Stellen liegen im Google Drive als PDFs und müssen händisch gesichtet werden.  
+- Ein Matching zwischen Stellen und Bewerbungen existiert nicht oder ist subjektiv.  
+- Einladungen oder Absagen werden manuell versendet.  
+- Terminvereinbarungen (Google Calendar) erfolgen manuell.
 
 ### Gewünschtes Verhalten (TO-BE)
 
-<!-- 
-Wie soll es nach der Automatisierung laufen?
-Auch grobe Beschreibungen sind ok!
--->
-
+- Robot überwacht die HR-Mailbox automatisch.  
+- Bei einer Bewerbung werden alle Anhänge extrahiert und strukturiert in Google Drive abgelegt.  
+- Ein Agent analysiert die Inhalte der CVs und Motivationsschreiben.  
+- Stellenausschreibungen werden automatisch aus Google Drive geladen und analysiert.  
+- Ein Match Score (0–100) wird berechnet.  
+- Score ≥ 60 → automatische Einladung + Terminbuchung.  
+- Score < 60 → automatische Absage per E-Mail.  
+- Vollständiges Logging aller Schritte.
 
 ---
 
 ## Beteiligte Systeme
 
-<!-- 
-Liste die Systeme auf, die du kennst.
-Bei Unsicherheiten: einfach aufschreiben was du weißt!
-
-Beispiele:
-- SAP SuccessFactors - HR-Stammdaten
-- Active Directory - Windows-Accounts (on-premise? cloud?)
-- "irgendein altes SAP" - Zeiterfassung
--->
-
-- 
-- 
+- Gmail  
+- Google Drive  
+- Google Calendar  
+- UiPath Orchestrator  
+- UiPath Studio / Assistant  
+- UiPath Document Understanding  
+- UiPath Agentic Framework (LLM-basierte Analyse)  
+- PDF Reader (UiPath)
 
 ---
 
@@ -74,18 +75,23 @@ Beispiele:
 
 ### Funktionale Anforderungen
 
-<!-- Was soll der Bot können? Einfach als Liste. -->
-
-1. 
-2. 
-3. 
+1. Überwachung der HR-Mailbox auf eingehende Bewerbungen  
+2. Extraktion sämtlicher Dokumente aus der E-Mail  
+3. Ablage in Google Drive nach definiertem Ordnerschema  
+4. Analyse von Bewerbungsunterlagen  
+5. Analyse der Stellenausschreibungen (PDF)  
+6. Berechnung eines Match Scores (0–100)  
+7. Automatische Entscheidung basierend auf Score  
+8. Versand von Einladungen oder Absagen  
+9. Automatische Terminbuchung im Google Calendar  
+10. Logging aller Verarbeitungsschritte im Orchestrator
 
 ### Nicht-funktionale Anforderungen
 
-<!-- Falls bekannt. Sonst weglassen. -->
-
-- 
-- 
+- Verarbeitung einer Bewerbung innerhalb von < 5 Minuten  
+- Hohe OCR-Qualität bei schlechten PDFs  
+- DSGVO-konforme Speicherung  
+- Hohe Stabilität trotz unterschiedlicher Dateiformate
 
 ---
 
@@ -93,13 +99,15 @@ Beispiele:
 
 ### Input
 
-<!-- Welche Daten bekommt der Prozess? Woher kommen sie? -->
-
+- E-Mail mit Bewerbungsunterlagen (PDF, DOCX, ZIP usw.)  
+- Stellenausschreibungen als PDF im Google Drive  
 
 ### Output
 
-<!-- Was kommt am Ende raus? Wer bekommt was? -->
-
+- Strukturierte Ablage in Google Drive  
+- Match Score pro Bewerbung  
+- Automatische Absage oder Einladung  
+- Kalendertermin für Interviews  
 
 ---
 
@@ -107,35 +115,23 @@ Beispiele:
 
 ### Bekannte Probleme oder Einschränkungen
 
-<!-- 
-Was weißt du schon über potenzielle Schwierigkeiten?
-Z.B. "SAP hat keine API", "System XY ist oft nicht erreichbar"
--->
-
+- Bewerbungsdokumente können unterschiedliche Formate und Qualität haben  
+- Manche Dokumente benötigen OCR  
+- ZIP-Dateien müssen entpackt werden  
+- Rechte und API-Zugriffe für Google Workspace müssen eingerichtet sein  
+- Stellenausschreibungen sind nicht standardisiert aufgebaut  
 
 ### Offene Punkte
 
-<!-- 
-Was weißt du NICHT?
-Was muss noch geklärt werden?
--->
-
-- 
-- 
+- Welche LLM-Plattform soll verwendet werden (OpenAI, Google, UiPath Autopilot)?  
+- Wer soll als Teilnehmer im Interviewtermin eingetragen werden?  
+- Welche E-Mail-Texte sollen genutzt werden?  
+- Wie soll mit fehlenden Dokumenten umgegangen werden?
 
 ---
 
 ## Notizen
 
-<!-- 
-Hier kannst du alles reinschreiben:
-- Zitate aus Meetings
-- Namen von Ansprechpartnern
-- Links zu Dokumenten
-- Vermutungen und Ideen
--->
-
-
----
-
-**Nächster Schritt:** Technische Analyse beauftragen mit "Dokumentiere bitte UC-XXX technisch"
+- HR wünscht ein Reporting über alle Bewerbungsprozesse  
+- Optionale spätere Integration eines ATS  
+- Möglichkeit zur Erweiterung um ein Bewertungs-Dashboard für HR  
